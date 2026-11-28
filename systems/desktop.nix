@@ -39,7 +39,6 @@ in
   environment.systemPackages =
     with pkgs;
     [
-      bottles
       jan
       murmur
       blender
