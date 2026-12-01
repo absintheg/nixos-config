@@ -44,7 +44,14 @@
       # https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
 
       services.desktopManager.plasma6.enableQt5Integration = false;
-      services.displayManager.plasma-login-manager.enable = true;
+
+      services.displayManager = {
+        plasma-login-manager.enable = true;
+        autoLogin = {
+          enable = true;
+          user = "nixos";
+        };
+      };
 
       environment.plasma6.excludePackages = [
         # Optional wallpapers that add 126 MiB to the graphical installer
@@ -66,11 +73,6 @@
 
       services.xserver.displayManager.lightdm.enable = false;
     };
-  };
-
-  services.displayManager.autoLogin = {
-    enable = true;
-    user = "nixos";
   };
 
   services.cloudflare-warp.enable = true;
