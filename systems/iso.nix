@@ -18,9 +18,6 @@
     ../modules/bluetooth.nix
     ../modules/audio.nix
     ../modules/ssh.nix
-
-    ../modules/kde.nix
-    ../modules/niri.nix
   ];
 
   boot.zfs.forceImportRoot = false;
@@ -38,12 +35,12 @@
 
   specialisation = {
     plasma.configuration = {
-      my.plasma.enable = true;
+      imports = [ ../modules/plasma.nix ];
       isoImage.showConfiguration = true;
       isoImage.configurationName = "KDE Plasma";
     };
     niri.configuration = {
-      my.niri.enable = true;
+      imports = [ ../modules/niri.nix ];
       isoImage.showConfiguration = true;
       isoImage.configurationName = "Niri";
     };
