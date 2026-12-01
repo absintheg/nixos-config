@@ -83,8 +83,10 @@ in
     };
     cursorTheme = {
       package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Ice";
+      name = "Bibata-Modern-Classic";
     };
+    settings.auth.allow_empty_password = true;
+    settings.appearance.hide_logo = true;
   };
 
   xdg.portal = {
