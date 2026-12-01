@@ -34,12 +34,12 @@ in
   ];
 
   config = lib.mkMerge [
-    (lib.mkIf (!config.isSpecialisation) (import ../modules/niri.nix args))
+    (lib.mkIf (!config.isSpecialisation) (import ../modules/desktop/niri.nix args))
 
     {
       specialisation = {
-        plasma.configuration = (import ../modules/plasma.nix) args;
-        gnome.configuration = (import ../modules/gnome.nix) args;
+        plasma.configuration = (import ../modules/desktop/plasma.nix) args;
+        gnome.configuration = (import ../modules/desktop/gnome.nix) args;
       };
 
       environment.systemPackages =
