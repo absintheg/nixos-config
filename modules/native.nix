@@ -1,6 +1,10 @@
 { pkgs, inputs, ... }:
 {
-  boot.supportedFilesystems = [ "ntfs" ];
+  boot.supportedFilesystems = [
+    "ntfs"
+    "exfat"
+    "vfat"
+  ];
   boot.kernelPackages =
     (import inputs.nixpkgs-kernel {
       system = pkgs.stdenv.hostPlatform.system;
@@ -26,7 +30,10 @@
     gimp
     brightnessctl
     proton-vpn
+
+    ntfs3g
     exfatprogs
+    dosfstools
   ];
 
   fonts = {
