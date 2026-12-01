@@ -3,7 +3,7 @@
   lib,
   config,
   ...
-}:
+}@args:
 let
   mumbleWrapped = pkgs.symlinkJoin {
     name = "mumble-wrapped";
@@ -34,16 +34,12 @@ in
   ];
 
   config = lib.mkMerge [
-    (lib.mkIf (!config.isSpecialisation) (
-      (import ../modules/niri.nix) {
-        inherit pkgs;
-      }
-    ))
+    (lib.mkIf (!config.isSpecialisation) (import ../modules/niri.nix args))
 
     {
       specialisation = {
-        plasma.configuration = (import ../modules/plasma.nix) { inherit pkgs; };
-        gnome.configuration = (import ../modules/gnome.nix) { inherit pkgs; };
+        plasma.configuration = (import ../modules/plasma.nix) args;
+        gnome.configuration = (import ../modules/gnome.nix) args;
       };
 
       environment.systemPackages =
