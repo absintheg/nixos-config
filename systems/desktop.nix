@@ -26,7 +26,7 @@
     {
       specialisation = {
         plasma.configuration = (import ../modules/desktop/plasma.nix) args;
-        gnome.configuration = (import ../modules/desktop/gnome.nix) args;
+        # gnome.configuration = (import ../modules/desktop/gnome.nix) args;
       };
 
       environment.systemPackages =
