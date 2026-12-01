@@ -31,9 +31,6 @@ in
     ../modules/audio.nix
     ../modules/ssh.nix
     ../modules/pasteblock.nix
-
-    ../modules/niri.nix
-    ../modules/kde.nix
   ];
 
   environment.systemPackages =
@@ -78,12 +75,9 @@ in
   services.ratbagd.enable = true;
   services.cloudflare-warp.enable = true;
 
-  my.niri.enable = config.specialisation != { };
-
+  config = lib.mkIf (config.specialisation != { }) import ../modules/niri { inherit pkgs; };
   specialisation = {
-    plasma.configuration = {
-      my.plasma.enable = true;
-    };
+    plasma.configuration = import ../modules/plasma.nix { inherit pkgs; };
   };
 
   services.tailscale.enable = true;
