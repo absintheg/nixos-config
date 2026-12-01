@@ -26,6 +26,7 @@
     gimp
     brightnessctl
     proton-vpn
+    exfatprogs
   ];
 
   fonts = {
