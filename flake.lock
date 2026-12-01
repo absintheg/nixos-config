@@ -19,11 +19,11 @@
     "desktop-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1795780491,
-        "narHash": "sha256-yJqhNOGQ+UFYJ5ej0S6R+3nf1mO9AiN1JCw78JOuH50=",
+        "lastModified": 1796155100,
+        "narHash": "sha256-wb4s8y0fLcg3Y/07SLCAgSG3H7mzfofiSaSLGy8fMD0=",
         "owner": "absintheg",
         "repo": "desktop-config",
-        "rev": "b47123e830aba5412b908464755ec8266cee87fb",
+        "rev": "a6f148663c68a46cc31a66f66b440d341db64f7b",
         "type": "github"
       },
       "original": {
