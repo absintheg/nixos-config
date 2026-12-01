@@ -63,7 +63,7 @@ in
       "image/bmp" = [ "org.kde.gwenview.desktop" ];
     };
 
-    # Replaced for noctalia polkit agent
+    # Replaced for shell polkit agent
     # systemd.user.services.polkit-kde-authentication-agent-1 = {
     #   description = "polkit-kde-authentication-agent-1";
     #   wantedBy = [ "graphical-session.target" ];
@@ -122,12 +122,12 @@ in
         breeze-gtk
         breeze-icons
         qqc2-desktop-style
+        plasma-integration
+        systemsettings
         kio
         kio-extras
         kio-admin
         kde-cli-tools
-
-        polkit-kde-agent-1
       ]);
 
     environment.etc."xdg/gtk-3.0/settings.ini".text = ''
