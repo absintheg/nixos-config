@@ -63,6 +63,8 @@
       isoImage.configurationName = "Niri";
 
       security.pam.services.sddm.allowNullPassword = true;
+
+      services.xserver.displayManager.lightdm.enable = false;
     };
   };
 
