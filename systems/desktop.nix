@@ -31,83 +31,87 @@ in
     ../modules/audio.nix
     ../modules/ssh.nix
     ../modules/pasteblock.nix
-
-    ../modules/niri.nix
-    ../modules/kde.nix
   ];
 
-  environment.systemPackages =
-    with pkgs;
-    [
-      jan
-      murmur
-      blender
-      piper
-      krita
-      wineWow64Packages.stable
-    ]
-    ++ [
-      mumbleWrapped
-    ];
-
-  services.murmur = {
-    enable = true;
-    openFirewall = true;
-  };
-  systemd.services.murmur.wantedBy = lib.mkForce [ ];
-
-  # Port for hosting minecraft server
-  networking.firewall.allowedTCPPorts = [ 25565 ];
-  networking.firewall.allowedUDPPorts = [
-    25565
-    4445
-  ];
-
-  programs.obs-studio = {
-    enable = true;
-    package = (
-      pkgs.obs-studio.override {
-        cudaSupport = true;
+  config = lib.mkMerge [
+    (lib.mkIf (!config.isSpecialisation) (
+      (import ../modules/niri.nix) {
+        inherit pkgs;
       }
-    );
-  };
+    ))
 
-  programs.wireshark.enable = true;
-  programs.wireshark.package = pkgs.wireshark;
+    {
+      specialisation = {
+        plasma.configuration = (import ../modules/plasma.nix) { inherit pkgs; };
+        gnome.configuration = (import ../modules/gnome.nix) { inherit pkgs; };
+      };
 
-  services.ratbagd.enable = true;
-  services.cloudflare-warp.enable = true;
+      environment.systemPackages =
+        with pkgs;
+        [
+          jan
+          murmur
+          blender
+          piper
+          krita
+          wineWow64Packages.stable
+        ]
+        ++ [
+          mumbleWrapped
+        ];
 
-  my.niri.enable = config.specialisation != { };
+      services.murmur = {
+        enable = true;
+        openFirewall = true;
+      };
+      systemd.services.murmur.wantedBy = lib.mkForce [ ];
 
-  specialisation = {
-    plasma.configuration = {
-      my.plasma.enable = true;
-    };
-  };
+      # Port for hosting minecraft server
+      networking.firewall.allowedTCPPorts = [ 25565 ];
+      networking.firewall.allowedUDPPorts = [
+        25565
+        4445
+      ];
 
-  services.tailscale.enable = true;
-  systemd.services.tailscaled.wantedBy = lib.mkForce [ ];
+      programs.obs-studio = {
+        enable = true;
+        package = (
+          pkgs.obs-studio.override {
+            cudaSupport = true;
+          }
+        );
+      };
 
-  nix = {
-    optimise.automatic = true;
-    gc = {
-      automatic = true;
-      dates = "daily";
-      options = "--delete-older-than 5d";
-    };
-  };
+      programs.wireshark.enable = true;
+      programs.wireshark.package = pkgs.wireshark;
 
-  virtualisation.docker = {
-    enable = true;
-    enableOnBoot = false;
-  };
+      services.ratbagd.enable = true;
+      services.cloudflare-warp.enable = true;
 
-  virtualisation = {
-    waydroid.enable = true;
-    waydroid.package = pkgs.waydroid-nftables;
-    libvirtd.enable = true;
-  };
+      services.tailscale.enable = true;
+      systemd.services.tailscaled.wantedBy = lib.mkForce [ ];
 
-  programs.virt-manager.enable = true;
+      nix = {
+        optimise.automatic = true;
+        gc = {
+          automatic = true;
+          dates = "daily";
+          options = "--delete-older-than 5d";
+        };
+      };
+
+      virtualisation.docker = {
+        enable = true;
+        enableOnBoot = false;
+      };
+
+      virtualisation = {
+        waydroid.enable = true;
+        waydroid.package = pkgs.waydroid-nftables;
+        libvirtd.enable = true;
+      };
+
+      programs.virt-manager.enable = true;
+    }
+  ];
 }
