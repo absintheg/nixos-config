@@ -4,19 +4,6 @@
   config,
   ...
 }@args:
-let
-  mumbleWrapped = pkgs.symlinkJoin {
-    name = "mumble-wrapped";
-    paths = [ pkgs.mumble ];
-
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-
-    postBuild = ''
-      wrapProgram $out/bin/mumble \
-        --set DISABLE_RTKIT 1
-    '';
-  };
-in
 {
   imports = [
     ./desktop-hardware.nix
@@ -53,7 +40,7 @@ in
           wineWow64Packages.stable
         ]
         ++ [
-          mumbleWrapped
+          (pkgs.callPackage ../packages/mumble-no-rtkit.nix { })
         ];
 
       services.murmur = {
