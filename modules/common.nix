@@ -35,15 +35,6 @@ in
     syntaxHighlighting.enable = true;
     shellAliases = shellAliases;
 
-    ohMyZsh = {
-      enable = true;
-      theme = "essembeh";
-      plugins = [
-        "git"
-        "sudo"
-      ];
-    };
-
     histSize = 10000;
     histFile = "$HOME/.zsh_history";
     setOptions = [
@@ -51,7 +42,9 @@ in
     ];
   };
 
-  environment.sessionVariables = {
+  environment.variables = {
+    ZSH = "${pkgs.oh-my-zsh}/share/oh-my-zsh";
+
     EDITOR = "nvim";
     VISUAL = "nvim";
   };
@@ -77,6 +70,7 @@ in
     neovim
     yazi
     bubblewrap
+    oh-my-zsh
 
     man-pages
     man-pages-posix
