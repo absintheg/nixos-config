@@ -2,8 +2,9 @@
   pkgs,
   lib,
   config,
+  util,
   ...
-}@args:
+}:
 {
   imports = [
     ./desktop-hardware.nix
@@ -18,83 +19,83 @@
     ../modules/audio.nix
     ../modules/ssh.nix
     ../modules/pasteblock.nix
+
+    (util.mkConditionalModule ../modules/desktop/niri.nix (!config.isSpecialisation))
   ];
 
-  config = lib.mkMerge [
-    (lib.mkIf (!config.isSpecialisation) (import ../modules/desktop/niri.nix args))
+  specialisation = {
+    plasma.configuration = {
+      imports = [ ../modules/desktop/plasma.nix ];
+    };
+    gnome.configuration = {
+      imports = [ ../modules/desktop/gnome.nix ];
+    };
+  };
 
-    {
-      specialisation = {
-        plasma.configuration = (import ../modules/desktop/plasma.nix) args;
-        # gnome.configuration = (import ../modules/desktop/gnome.nix) args;
-      };
+  environment.systemPackages =
+    with pkgs;
+    [
+      jan
+      murmur
+      blender
+      piper
+      krita
+      wineWow64Packages.stable
+    ]
+    ++ [
+      (pkgs.callPackage ../packages/mumble-no-rtkit.nix { })
+    ];
 
-      environment.systemPackages =
-        with pkgs;
-        [
-          jan
-          murmur
-          blender
-          piper
-          krita
-          wineWow64Packages.stable
-        ]
-        ++ [
-          (pkgs.callPackage ../packages/mumble-no-rtkit.nix { })
-        ];
+  services.murmur = {
+    enable = true;
+    openFirewall = true;
+  };
+  systemd.services.murmur.wantedBy = lib.mkForce [ ];
 
-      services.murmur = {
-        enable = true;
-        openFirewall = true;
-      };
-      systemd.services.murmur.wantedBy = lib.mkForce [ ];
-
-      # Port for hosting minecraft server
-      networking.firewall.allowedTCPPorts = [ 25565 ];
-      networking.firewall.allowedUDPPorts = [
-        25565
-        4445
-      ];
-
-      programs.obs-studio = {
-        enable = true;
-        package = (
-          pkgs.obs-studio.override {
-            cudaSupport = true;
-          }
-        );
-      };
-
-      programs.wireshark.enable = true;
-      programs.wireshark.package = pkgs.wireshark;
-
-      services.ratbagd.enable = true;
-      services.cloudflare-warp.enable = true;
-
-      services.tailscale.enable = true;
-      systemd.services.tailscaled.wantedBy = lib.mkForce [ ];
-
-      nix = {
-        optimise.automatic = true;
-        gc = {
-          automatic = true;
-          dates = "daily";
-          options = "--delete-older-than 5d";
-        };
-      };
-
-      virtualisation.docker = {
-        enable = true;
-        enableOnBoot = false;
-      };
-
-      virtualisation = {
-        waydroid.enable = true;
-        waydroid.package = pkgs.waydroid-nftables;
-        libvirtd.enable = true;
-      };
-
-      programs.virt-manager.enable = true;
-    }
+  # Port for hosting minecraft server
+  networking.firewall.allowedTCPPorts = [ 25565 ];
+  networking.firewall.allowedUDPPorts = [
+    25565
+    4445
   ];
+
+  programs.obs-studio = {
+    enable = true;
+    package = (
+      pkgs.obs-studio.override {
+        cudaSupport = true;
+      }
+    );
+  };
+
+  programs.wireshark.enable = true;
+  programs.wireshark.package = pkgs.wireshark;
+
+  services.ratbagd.enable = true;
+  services.cloudflare-warp.enable = true;
+
+  services.tailscale.enable = true;
+  systemd.services.tailscaled.wantedBy = lib.mkForce [ ];
+
+  nix = {
+    optimise.automatic = true;
+    gc = {
+      automatic = true;
+      dates = "daily";
+      options = "--delete-older-than 5d";
+    };
+  };
+
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = false;
+  };
+
+  virtualisation = {
+    waydroid.enable = true;
+    waydroid.package = pkgs.waydroid-nftables;
+    libvirtd.enable = true;
+  };
+
+  programs.virt-manager.enable = true;
 }

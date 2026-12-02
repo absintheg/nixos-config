@@ -11,6 +11,7 @@
         inherit system;
         config.allowUnfree = true;
       };
+      util = import ./util.nix { lib = nixpkgs.lib; };
 
       createSystem =
         name:
@@ -18,6 +19,7 @@
           inherit system;
           specialArgs = {
             inherit inputs;
+            inherit util;
             pkgs-unstable = unstable;
           };
           modules = [
