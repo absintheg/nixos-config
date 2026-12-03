@@ -15,7 +15,7 @@ let
   ];
 in
 {
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-eac;
   boot.kernelParams = lib.mkAfter [
     "lockdown=integrity"
     "module.sig_enforce=1"
@@ -30,6 +30,10 @@ in
     "integrity"
     "bpf"
   ];
+
+  boot.kexec.enable = lib.mkForce false;
+  boot.kernelPatches = lib.mkForce [ ];
+  # boot.extraModulePackages = lib.mkForce [ ];
 
   # Service configuration
 
