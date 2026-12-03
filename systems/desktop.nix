@@ -19,16 +19,15 @@
     ../modules/audio.nix
     ../modules/ssh.nix
     ../modules/pasteblock.nix
-    ../modules/eac.nix
 
     (util.mkConditionalModule ../modules/desktop/niri.nix (!config.isSpecialisation))
   ];
 
   specialisation = {
-    eac.configuration = {
-      imports = [ ../modules/desktop/plasma.nix ];
-      hardware.nvidia.open = lib.mkForce false;
-    };
+    # eac.configuration = {
+    #   imports = [ ../modules/desktop/plasma.nix ];
+    #   hardware.nvidia.open = lib.mkForce false;
+    # };
     plasma.configuration = {
       imports = [ ../modules/desktop/plasma.nix ];
     };
