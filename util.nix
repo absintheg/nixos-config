@@ -8,19 +8,11 @@ rec {
     let
       moduleAttrs = import module args;
       moduleConfig = builtins.removeAttrs moduleAttrs [ "imports" ];
-      hasImports = builtins.hasAttr "imports" moduleAttrs;
-      importsConfig =
-        if hasImports then
-          (map (importedModule: importModuleConfig importedModule args) moduleAttrs.imports)
-        else
-          [ ];
+      importsConfig = map (importedModule: importModuleConfig importedModule args) (
+        moduleAttrs.imports or [ ]
+      );
     in
-    lib.mkMerge (
-      [
-        moduleConfig
-      ]
-      ++ importsConfig
-    );
+    lib.mkMerge ([ moduleConfig ] ++ importsConfig);
 
   mkConditionalModule =
     module: condition:
