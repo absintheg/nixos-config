@@ -20,17 +20,17 @@
     ../modules/audio.nix
     ../modules/ssh.nix
     ../modules/pasteblock.nix
+    ../modules/eac.nix
 
     (util.mkConditionalModule ../modules/desktop/niri.nix (!config.isSpecialisation))
   ];
 
   specialisation = {
-    plasma.configuration = {
-      imports = [ ../modules/desktop/plasma.nix ];
-    };
     eac.configuration = {
       imports = [ ../modules/desktop/niri.nix ];
-      hardware.nvidia.package = pkgs.nvidia_cachyos-lts;
+    };
+    plasma.configuration = {
+      imports = [ ../modules/desktop/plasma.nix ];
     };
   };
 
