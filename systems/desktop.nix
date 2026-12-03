@@ -2,7 +2,6 @@
   pkgs,
   lib,
   config,
-  inputs,
   util,
   ...
 }:
@@ -27,7 +26,7 @@
 
   specialisation = {
     eac.configuration = {
-      imports = [ ../modules/desktop/niri.nix ];
+      imports = [ ../modules/desktop/plasma.nix ];
     };
     plasma.configuration = {
       imports = [ ../modules/desktop/plasma.nix ];
