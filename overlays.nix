@@ -10,6 +10,7 @@ let
     "niri"
     "neovim"
     "heroic"
+    "epic-games-launcher"
     "nixos-firewall-tool"
     "jan"
   ];

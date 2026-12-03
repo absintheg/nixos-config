@@ -3,6 +3,7 @@
     {
       nixpkgs,
       nixpkgs-unstable,
+      chaotic,
       ...
     }@inputs:
     let
@@ -26,6 +27,7 @@
             ({ ... }: {
               networking.hostName = name;
             })
+            chaotic.nixosModules.default
             ./overlays.nix
             ./systems/${name}.nix
           ];
@@ -43,6 +45,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixpkgs-kernel.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
     nixos-wsl.url = "github:nix-community/NixOS-WSL";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";

@@ -15,6 +15,7 @@
     lutris
     mangohud
     prismlauncher
+    epic-games-launcher
 
     gnome-2048
     kdePackages.blinken

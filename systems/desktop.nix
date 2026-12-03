@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  inputs,
   util,
   ...
 }:
@@ -27,7 +28,13 @@
     plasma.configuration = {
       imports = [ ../modules/desktop/plasma.nix ];
     };
+    eac.configuration = {
+      imports = [ ../modules/desktop/niri.nix ];
+      hardware.nvidia.package = pkgs.nvidia_cachyos-lts;
+    };
   };
+
+  chaotic.cachyos-eac.enable = true;
 
   environment.systemPackages =
     with pkgs;
