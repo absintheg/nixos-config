@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
 {
   boot.supportedFilesystems = [
     "ntfs"
@@ -6,10 +11,11 @@
     "vfat"
   ];
   boot.kernelPackages =
-    (import inputs.nixpkgs-kernel {
-      system = pkgs.stdenv.hostPlatform.system;
-      config.allowUnfree = true;
-    }).linuxPackages_latest;
+    lib.mkDefault
+      (import inputs.nixpkgs-kernel {
+        system = pkgs.stdenv.hostPlatform.system;
+        config.allowUnfree = true;
+      }).linuxPackages_latest;
 
   environment.systemPackages = with pkgs; [
     librewolf
@@ -65,7 +71,6 @@
       };
     };
   };
-
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
