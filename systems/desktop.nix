@@ -37,7 +37,7 @@
   environment.systemPackages =
     with pkgs;
     [
-      jan
+      # jan
       murmur
       blender
       piper
