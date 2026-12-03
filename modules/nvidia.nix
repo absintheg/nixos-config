@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 {
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.graphics = {
@@ -11,6 +11,6 @@
     powerManagement.finegrained = false;
     nvidiaSettings = true;
     open = true;
-    package = config.boot.kernelPackages.nvidiaPackages.latest;
+    package = lib.mkDefault config.boot.kernelPackages.nvidiaPackages.latest;
   };
 }
