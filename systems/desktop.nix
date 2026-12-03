@@ -27,6 +27,7 @@
   specialisation = {
     eac.configuration = {
       imports = [ ../modules/desktop/plasma.nix ];
+      hardware.nvidia.open = lib.mkForce false;
     };
     plasma.configuration = {
       imports = [ ../modules/desktop/plasma.nix ];
