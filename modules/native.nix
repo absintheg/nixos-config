@@ -72,8 +72,17 @@
     };
   };
 
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.limine.enable = true;
+  boot.loader.efi = {
+    canTouchEfiVariables = true;
+    efiSysMountPoint = "/boot";
+  };
+  boot.loader.grub = {
+    enable = true;
+    device = "nodev";
+    efiSupport = true;
+    efiInstallAsRemovable = false;
+    theme = "${pkgs.kdePackages.breeze-grub}/grub/themes/breeze";
+  };
 
   networking.networkmanager = {
     enable = true;
