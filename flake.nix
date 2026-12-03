@@ -3,7 +3,6 @@
     {
       nixpkgs,
       nixpkgs-unstable,
-      chaotic,
       ...
     }@inputs:
     let
@@ -27,7 +26,6 @@
             ({ ... }: {
               networking.hostName = name;
             })
-            chaotic.nixosModules.default
             ./overlays.nix
             ./systems/${name}.nix
           ];

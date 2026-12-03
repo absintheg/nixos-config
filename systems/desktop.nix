@@ -34,8 +34,6 @@
     };
   };
 
-  chaotic.cachyos-eac.enable = true;
-
   environment.systemPackages =
     with pkgs;
     [
