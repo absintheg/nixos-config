@@ -66,13 +66,15 @@
     };
   };
 
+
+  boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.grub = {
-    enable = true;
-    device = "nodev";
-    theme = "${pkgs.kdePackages.breeze-grub}/grub/themes/breeze";
-    efiSupport = true;
-  };
+  # boot.loader.grub = {
+  #   enable = true;
+  #   device = "nodev";
+  #   theme = "${pkgs.kdePackages.breeze-grub}/grub/themes/breeze";
+  #   efiSupport = true;
+  # };
 
   networking.networkmanager = {
     enable = true;
