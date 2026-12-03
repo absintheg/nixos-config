@@ -53,8 +53,17 @@
   };
 
   programs = {
-    appimage.enable = true;
-    appimage.binfmt = true;
+    appimage = {
+      enable = true;
+      binfmt = true;
+      package = pkgs.appimage-run.override {
+        extraPkgs =
+          pkgs': with pkgs'; [
+            # Required for Epic Games Launcher
+            libgpg-error
+          ];
+      };
+    };
   };
 
   boot.loader.efi.canTouchEfiVariables = true;
