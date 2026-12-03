@@ -27,9 +27,6 @@
     plasma.configuration = {
       imports = [ ../modules/desktop/plasma.nix ];
     };
-    gnome.configuration = {
-      imports = [ ../modules/desktop/gnome.nix ];
-    };
   };
 
   environment.systemPackages =
