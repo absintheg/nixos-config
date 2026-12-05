@@ -48,7 +48,7 @@
     nixos-wsl.url = "github:nix-community/NixOS-WSL";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
 
-    dms-shell.url = "github:duxlabs-dev/dux-shell/stable";
+    dms-shell.url = "github:duxlabs-dev/dux-shell";
     dms-shell.inputs.nixpkgs.follows = "nixpkgs";
 
     desktop-config.url = "github:absintheg/desktop-config";
