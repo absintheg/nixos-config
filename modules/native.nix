@@ -36,6 +36,7 @@
     gimp
     brightnessctl
     proton-vpn
+    xdg-dbus-proxy
 
     ntfs3g
     exfatprogs
