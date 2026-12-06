@@ -1,7 +1,5 @@
 {
-  pkgs,
   pkgs-unstable,
-  inputs,
   ...
 }:
 let
@@ -12,12 +10,12 @@ let
     "heroic"
     "epic-games-launcher"
     "nixos-firewall-tool"
+    "dux-shell"
     "jan"
   ];
 
   secondOverlay = (
     final: prev: {
-      dms-shell = inputs.dms-shell.packages.${pkgs.stdenv.hostPlatform.system}.default;
     }
   );
 
