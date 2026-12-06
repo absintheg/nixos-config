@@ -3,7 +3,7 @@
   ...
 }:
 let
-  modrinth =
+  _modrinth =
     let
       pname = "modrinth";
       version = "0.24.0";
@@ -68,7 +68,7 @@ in
       kdePackages.ktuberling
     ]
     ++ [
-      modrinth
+      # modrinth
     ];
 
   programs.gamescope.enable = true;
