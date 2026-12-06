@@ -1,39 +1,23 @@
 {
+  lib,
   pkgs-unstable,
   ...
 }:
 let
-  unstablePackages = [
-    # "opencode"
-    "niri"
-    "neovim"
-    "heroic"
-    "epic-games-launcher"
-    "nixos-firewall-tool"
-    "dux-shell"
-    "jan"
-  ];
-
-  secondOverlay = (
-    final: prev: {
-    }
+  unstablePackages = builtins.filter (line: line != "") (
+    lib.splitString "\n" (builtins.readFile ./unstable.txt)
   );
-
-  makeUnstableOverlay =
-    pkgNames:
+in
+{
+  nixpkgs.overlays = [
     (
       final: prev:
       builtins.listToAttrs (
         map (x: {
           name = x;
           value = pkgs-unstable.${x};
-        }) pkgNames
+        }) unstablePackages
       )
-    );
-in
-{
-  nixpkgs.overlays = [
-    secondOverlay
-    (makeUnstableOverlay unstablePackages)
+    )
   ];
 }

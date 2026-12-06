@@ -1,0 +1,6 @@
+niri
+neovim
+heroic
+epic-games-launcher
+nixos-firewall-tool
+dux-shell
