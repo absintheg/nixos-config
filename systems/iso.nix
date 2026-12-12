@@ -30,6 +30,7 @@
     gparted
     pciutils
     usbutils
+    proton-vpn
     vlc
   ];
 
@@ -74,8 +75,6 @@
       services.xserver.displayManager.lightdm.enable = false;
     };
   };
-
-  services.cloudflare-warp.enable = true;
 
   # Quad9 DNS
   networking.nameservers = [

@@ -73,7 +73,6 @@
   programs.wireshark.package = pkgs.wireshark;
 
   services.ratbagd.enable = true;
-  services.cloudflare-warp.enable = true;
 
   services.tailscale.enable = true;
   systemd.services.tailscaled.wantedBy = lib.mkForce [ ];
