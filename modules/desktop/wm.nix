@@ -16,6 +16,7 @@ in
 
       drawing
       adw-gtk3
+      gnome-software
       gnome-calculator
       gnome-themes-extra
     ]
