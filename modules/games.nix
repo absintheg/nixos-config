@@ -4,24 +4,27 @@
 }:
 let
   _modrinth = pkgs.callPackage ../packages/modrinth-appimage.nix;
+  heroic-beta = pkgs.callPackage ../packages/heroic-beta.nix;
+  heroic-stable = (
+    pkgs.heroic.override {
+      extraPkgs =
+        pkgs': with pkgs'; [
+          mangohud
+          gamescope
+          gamemode
+        ];
+    }
+  );
 in
 {
   environment.systemPackages =
     with pkgs;
     [
-      (heroic.override {
-        extraPkgs =
-          pkgs': with pkgs'; [
-            mangohud
-            gamescope
-            gamemode
-          ];
-      })
       lutris
       mangohud
+      umu-launcher
       prismlauncher
       epic-games-launcher
-
       gnome-2048
       kdePackages.blinken
       kdePackages.khangman
@@ -34,6 +37,8 @@ in
       kdePackages.ktuberling
     ]
     ++ [
+      heroic-beta
+      heroic-stable
       # modrinth
     ];
 
