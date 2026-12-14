@@ -37,6 +37,7 @@
     brightnessctl
     proton-vpn
     xdg-dbus-proxy
+    xdg-utils
 
     ntfs3g
     exfatprogs
