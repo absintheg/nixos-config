@@ -3,18 +3,16 @@
   ...
 }:
 let
-  _modrinth = pkgs.callPackage ../packages/modrinth-appimage.nix;
-  heroic-beta = pkgs.callPackage ../packages/heroic-beta.nix;
-  heroic-stable = (
-    pkgs.heroic.override {
-      extraPkgs =
-        pkgs': with pkgs'; [
-          mangohud
-          gamescope
-          gamemode
-        ];
-    }
-  );
+  _modrinth = pkgs.callPackage ../packages/modrinth-appimage.nix { };
+  heroic-beta = pkgs.callPackage ../packages/heroic-beta.nix { };
+  heroic-stable = pkgs.heroic.override {
+    extraPkgs =
+      pkgs': with pkgs'; [
+        mangohud
+        gamescope
+        gamemode
+      ];
+  };
 in
 {
   environment.systemPackages =
