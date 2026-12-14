@@ -12,8 +12,23 @@ let
 in
 appimageTools.wrapType2 {
   inherit pname version src;
+  extraInstallCommands = ''
+    # Install a desktop entry
+    mkdir -p $out/share/applications
+
+    cat > $out/share/applications/heroic-beta.desktop <<EOF
+    [Desktop Entry]
+    Type=Application
+    Name=Heroic Games Launcher (Beta)
+    Comment=Heroic Games Launcher (Beta)
+    Exec=${pname}
+    Icon=com.heroicgameslauncher.hgl
+    Terminal=false
+    Categories=Game;
+    EOF
+  '';
   meta = {
-    description = "Heroic Games Launcher";
+    description = "Heroic Games Launcher (Beta)";
     platforms = [ "x86_64-linux" ];
     mainProgram = pname;
   };
