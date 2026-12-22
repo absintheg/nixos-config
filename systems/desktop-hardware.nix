@@ -47,10 +47,13 @@
   };
 
   fileSystems."/mnt/e" = {
-    device = "/dev/disk/by-uuid/feefd0cc-ea7d-44d1-9cb2-25573800b733";
-    fsType = "btrfs";
+    # device = "/dev/disk/by-uuid/feefd0cc-ea7d-44d1-9cb2-25573800b733";
+    device = "/dev/disk/by-uuid/7210515610512281";
+    fsType = "ntfs3";
     options = [
       "nofail"
+      "uid=4325"
+      "gid=100"
     ];
   };
 
