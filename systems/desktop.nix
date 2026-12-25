@@ -45,6 +45,7 @@
     ]
     ++ [
       (pkgs.callPackage ../packages/mumble-no-rtkit.nix { })
+      config.boot.kernelPackages.kernel.dev
     ];
 
   services.murmur = {
