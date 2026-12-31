@@ -23,6 +23,7 @@
     wezterm
     ghostty
     alacritty
+    foot
     qbittorrent
     keepassxc
     gparted
