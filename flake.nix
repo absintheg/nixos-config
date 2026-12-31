@@ -50,5 +50,8 @@
 
     desktop-config.url = "github:absintheg/desktop-config";
     desktop-config.flake = false;
+
+    private.url = "path:/./private";
+    private.flake = false;
   };
 }

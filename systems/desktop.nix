@@ -3,6 +3,7 @@
   lib,
   config,
   util,
+  inputs,
   ...
 }:
 {
@@ -19,6 +20,8 @@
     ../modules/audio.nix
     ../modules/ssh.nix
     ../modules/pasteblock.nix
+
+	"${inputs.private}/desktop.nix"
 
     (util.mkConditionalModule ../modules/desktop/niri.nix (!config.isSpecialisation))
   ];
