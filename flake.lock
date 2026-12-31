@@ -187,19 +187,6 @@
         "type": "github"
       }
     },
-    "private": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798729884,
-        "narHash": "sha256-0fcydetz4DJaglBGr3/y4BuPr9vYumd33jgMa+tgD8w=",
-        "path": "/etc/nixos/private",
-        "type": "path"
-      },
-      "original": {
-        "path": "/etc/nixos/private",
-        "type": "path"
-      }
-    },
     "root": {
       "inputs": {
         "desktop-config": "desktop-config",
@@ -207,8 +194,7 @@
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-kernel": "nixpkgs-kernel",
-        "nixpkgs-unstable": "nixpkgs-unstable",
-        "private": "private"
+        "nixpkgs-unstable": "nixpkgs-unstable"
       }
     }
   },

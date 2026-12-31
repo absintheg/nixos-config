@@ -3,7 +3,6 @@
   lib,
   config,
   util,
-  inputs,
   ...
 }:
 {
@@ -20,8 +19,6 @@
     ../modules/audio.nix
     ../modules/ssh.nix
     ../modules/pasteblock.nix
-
-	"${inputs.private}/desktop.nix"
 
     (util.mkConditionalModule ../modules/desktop/niri.nix (!config.isSpecialisation))
   ];
@@ -50,6 +47,13 @@
       (pkgs.callPackage ../packages/mumble-no-rtkit.nix { })
       config.boot.kernelPackages.kernel.dev
     ];
+
+  systemd.tmpfiles.rules = [
+    "d /usr/lib 0755 root root -"
+    "L+ /usr/lib/modules - - - - /run/current-system/sw/lib/modules"
+    "L+ /etc/vulkan/icd.d - - - - /run/opengl-driver/share/vulkan/icd.d/"
+  ];
+  systemd.settings.Manager.DefaultEnvironment = lib.mkForce "PATH=/run/current-system/sw/bin";
 
   services.murmur = {
     enable = true;

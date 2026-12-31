@@ -50,8 +50,5 @@
 
     desktop-config.url = "github:absintheg/desktop-config";
     desktop-config.flake = false;
-
-    private.url = "path:/etc/nixos/private";
-    private.flake = false;
   };
 }
